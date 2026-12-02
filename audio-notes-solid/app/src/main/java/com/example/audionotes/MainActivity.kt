@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.audionotes.audionotes.presentation.audnotes.AudnotesRoot
+import com.example.audionotes.audionotes.presentation.audnotes.AudnotesScreen
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 
 class MainActivity : ComponentActivity() {
@@ -12,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AudioNotesTheme {
-
+                AudnotesRoot()
             }
         }
     }

@@ -20,6 +20,7 @@ import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteRecordFloatingActionButton
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesEmptyBackground
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesTopBar
+import com.example.audionotes.audionotes.presentation.audnotes.components.FiltersRow
 
 @Composable
 fun AudnotesRoot(
@@ -62,6 +63,21 @@ fun AudnotesScreen(
                 )
                 .padding(innerPadding)
         ) {
+
+            FiltersRow(
+                moodChipContent = state.moodChipContent,
+                hasActiveMoodFilters = state.hasActiveMoodFilters,
+                selectedFilterChip = state.selectedFilterChip,
+                moods = state.moods,
+                topicChipTitle = state.topicChipTitle,
+                hasActiveTopicFilters = state.hasActiveTopicFilters,
+                topics = state.topics,
+                onAction = onAction,
+                modifier = Modifier
+                    .fillMaxWidth()
+            )
+
+
             when {
                 state.isLoadingData -> {
                     CircularProgressIndicator(

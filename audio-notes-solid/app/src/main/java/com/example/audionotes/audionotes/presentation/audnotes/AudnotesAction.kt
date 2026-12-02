@@ -1,6 +1,7 @@
 package com.example.audionotes.audionotes.presentation.audnotes
 
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudnoteFilterChip
+import com.example.audionotes.audionotes.presentation.moodsconfig.MoodsConfig
 
 sealed interface AudnotesAction {
     data object OnMoodChipClick: AudnotesAction
@@ -9,4 +10,8 @@ sealed interface AudnotesAction {
     data object OnFabLongClick: AudnotesAction
     data object OnSettingsClick: AudnotesAction
     data class OnRemoveFilters(val filterType: AudnoteFilterChip): AudnotesAction
+    data object OnDismissMoodDropDown: AudnotesAction
+    data class OnFilterByMoodClick(val mood: MoodsConfig): AudnotesAction
+    data object OnDismissTopicDropDown: AudnotesAction
+    data class OnFilterByTopicClick(val topic: String): AudnotesAction
 }
