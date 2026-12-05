@@ -1,4 +1,4 @@
-package com.example.audionotes.audionotes.presentation.moodsconfig
+package com.example.audionotes.audionotes.presentation.model
 
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.Color

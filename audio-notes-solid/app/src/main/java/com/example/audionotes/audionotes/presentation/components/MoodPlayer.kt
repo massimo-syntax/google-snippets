@@ -19,7 +19,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.audionotes.audionotes.presentation.audnotes.models.PlaybackState
-import com.example.audionotes.audionotes.presentation.moodsconfig.MoodsConfig
+import com.example.audionotes.audionotes.presentation.audnotes.models.TrackSizeInfo
+import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.MoodPrimary25
 import com.example.audionotes.core.presentation.designsystem.theme.MoodPrimary35
@@ -39,6 +40,7 @@ fun MoodPlayer(
     powerRatios: List<Float>,
     onPlayClick: () -> Unit,
     onPauseClick: () -> Unit,
+    onTrackSizeAvailable: (TrackSizeInfo) -> Unit,
     modifier: Modifier = Modifier,
     amplitudeBarWidth: Dp = 5.dp,
     amplitudeBarSpacing: Dp = 4.dp,
@@ -125,6 +127,7 @@ private fun MoodPlayerPreview() {
             powerRatios = ratios,
             onPauseClick = {},
             onPlayClick = {},
+            onTrackSizeAvailable = {},
             modifier = Modifier
                 .fillMaxWidth(),
         )

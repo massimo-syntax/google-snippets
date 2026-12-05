@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteList
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteRecordFloatingActionButton
@@ -93,6 +94,21 @@ fun AudnotesScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
+                    )
+                }
+                else -> {
+                    AudnoteList(
+                        sections = state.daySections,
+                        onPlayClick = {
+                            onAction(AudnotesAction.OnPlayClick(it))
+                        },
+                        onPauseClick = {
+                            onAction(AudnotesAction.OnPauseClick)
+                        },
+                        onTrackSizeAvailable = { trackSizeInfo ->
+                            onAction(AudnotesAction.OnTrackSizeAvailable(trackSizeInfo))
+                        }
+
                     )
                 }
             }

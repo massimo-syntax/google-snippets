@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.audionotes.audionotes.presentation.moodsconfig.MoodsConfig
+import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import kotlin.random.Random
 

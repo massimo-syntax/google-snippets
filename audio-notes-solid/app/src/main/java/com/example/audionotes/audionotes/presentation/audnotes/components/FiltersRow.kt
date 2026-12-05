@@ -27,7 +27,7 @@ import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.audnotes.AudnotesAction
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudnoteFilterChip
 import com.example.audionotes.audionotes.presentation.audnotes.models.MoodChipContent
-import com.example.audionotes.audionotes.presentation.moodsconfig.MoodsConfig
+import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.chips.MultiChoiceChip
 import com.example.audionotes.core.presentation.designsystem.dropdowns.Selectable
 import com.example.audionotes.core.presentation.designsystem.dropdowns.SelectableDropDownOptionsMenu

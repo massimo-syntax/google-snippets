@@ -15,7 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.audnotes.models.PlaybackState
-import com.example.audionotes.audionotes.presentation.moodsconfig.MoodsConfig
+import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.utils.defaultShadow
 
