@@ -83,6 +83,10 @@ class AudnotesViewModel : ViewModel() {
             is AudnotesAction.OnFilterByTopicClick -> {
                 toggleTopicFilter(action.topic)
             }
+
+            AudnotesAction.OnPauseClick -> {}
+            is AudnotesAction.OnPlayClick -> {}
+            is AudnotesAction.OnTrackSizeAvailable -> {}
         }
     }
 
