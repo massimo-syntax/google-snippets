@@ -1,6 +1,7 @@
 package com.example.audionotes.audionotes.presentation.audnotes
 
 import com.example.audionotes.R
+import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudnoteFilterChip
 import com.example.audionotes.audionotes.presentation.audnotes.models.DaySection
 import com.example.audionotes.audionotes.presentation.audnotes.models.MoodChipContent
@@ -16,6 +17,7 @@ data class AudnotesState(
     val hasActiveTopicFilters: Boolean = false,
     val hasActiveMoodFilters: Boolean = false,
     val isLoadingData: Boolean = false,
+    val currentCaptureMethod: AudioCaptureMethod? = null,
 
     val moods: List<Selectable<MoodsConfig>> = emptyList(),
     val topics: List<Selectable<String>> = listOf("Love", "Happy", "Work").asUnselectedItems(),

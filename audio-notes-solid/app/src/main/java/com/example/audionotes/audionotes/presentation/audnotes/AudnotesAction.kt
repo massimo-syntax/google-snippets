@@ -15,6 +15,7 @@ sealed interface AudnotesAction {
     data class OnFilterByMoodClick(val mood: MoodsConfig): AudnotesAction
     data object OnDismissTopicDropDown: AudnotesAction
     data class OnFilterByTopicClick(val topic: String): AudnotesAction
+    data object OnAudioPermissionGranted : AudnotesAction
 
     data class OnTrackSizeAvailable(val trackSizeInfo: TrackSizeInfo): AudnotesAction
     data class OnPlayClick(val echoId: Int): AudnotesAction

@@ -3,18 +3,23 @@ package com.example.audionotes.audionotes.presentation.audnotes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audionotes.R
+import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudnoteFilterChip
 import com.example.audionotes.audionotes.presentation.audnotes.models.MoodChipContent
 import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.dropdowns.Selectable
 import com.example.audionotes.core.utils.UiText
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import timber.log.Timber
 
 class AudnotesViewModel : ViewModel() {
 
@@ -23,6 +28,10 @@ class AudnotesViewModel : ViewModel() {
     // Those flows would then come from room
     private val selectedMoodFilters = MutableStateFlow<List<MoodsConfig>>(emptyList())
     private val selectedTopicFilters = MutableStateFlow<List<String>>(emptyList())
+
+    private val eventChannel = Channel<AudnotesEvent>()
+    val events = eventChannel.receiveAsFlow()
+
 
     private val _state = MutableStateFlow(AudnotesState())
     val state = _state
@@ -38,10 +47,24 @@ class AudnotesViewModel : ViewModel() {
             initialValue = AudnotesState()
         )
 
+    private fun requestAudioPermission() = viewModelScope.launch {
+        eventChannel.send(AudnotesEvent.RequestAudioPermission)
+    }
+
     fun onAction(action: AudnotesAction) {
         when (action) {
-            AudnotesAction.OnFabClick -> {}
-            AudnotesAction.OnFabLongClick -> {}
+            AudnotesAction.OnFabClick -> {
+                requestAudioPermission()
+                _state.update { it.copy(
+                    currentCaptureMethod = AudioCaptureMethod.STANDARD
+                ) }
+            }
+            AudnotesAction.OnFabLongClick -> {
+                requestAudioPermission()
+                _state.update { it.copy(
+                    currentCaptureMethod = AudioCaptureMethod.QUICK
+                ) }
+            }
             AudnotesAction.OnSettingsClick -> {}
 
             is AudnotesAction.OnRemoveFilters -> {
@@ -87,6 +110,9 @@ class AudnotesViewModel : ViewModel() {
             AudnotesAction.OnPauseClick -> {}
             is AudnotesAction.OnPlayClick -> {}
             is AudnotesAction.OnTrackSizeAvailable -> {}
+            AudnotesAction.OnAudioPermissionGranted -> {
+                Timber.d("Recoding started")
+            }
         }
     }
 

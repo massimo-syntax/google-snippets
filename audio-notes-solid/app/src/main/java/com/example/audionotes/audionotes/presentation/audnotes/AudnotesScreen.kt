@@ -1,5 +1,8 @@
 package com.example.audionotes.audionotes.presentation.audnotes
 
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,12 +25,32 @@ import com.example.audionotes.audionotes.presentation.audnotes.components.Audnot
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesEmptyBackground
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesTopBar
 import com.example.audionotes.audionotes.presentation.audnotes.components.FiltersRow
+import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
+import com.example.audionotes.core.utils.ObserveAsEvents
 
 @Composable
 fun AudnotesRoot(
     viewModel: AudnotesViewModel = viewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if(isGranted && state.currentCaptureMethod == AudioCaptureMethod.STANDARD) {
+            // start recording
+            viewModel.onAction(AudnotesAction.OnAudioPermissionGranted)
+        }
+    }
+
+    ObserveAsEvents(viewModel.events) { event ->
+        when(event) {
+            // fab is pressed
+            is AudnotesEvent.RequestAudioPermission -> {
+                permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+        }
+    }
 
     AudnotesScreen(
         state = state,
