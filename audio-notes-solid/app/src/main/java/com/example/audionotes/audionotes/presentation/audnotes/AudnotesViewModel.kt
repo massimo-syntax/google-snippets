@@ -3,6 +3,7 @@ package com.example.audionotes.audionotes.presentation.audnotes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.audionotes.R
+import com.example.audionotes.audionotes.domain.recording.VoiceRecorder
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudnoteFilterChip
 import com.example.audionotes.audionotes.presentation.audnotes.models.MoodChipContent
@@ -21,7 +22,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-class AudnotesViewModel : ViewModel() {
+class AudnotesViewModel(
+    private val voiceRecorder: VoiceRecorder
+) : ViewModel() {
 
     private var hasLoadedInitialData = false
 

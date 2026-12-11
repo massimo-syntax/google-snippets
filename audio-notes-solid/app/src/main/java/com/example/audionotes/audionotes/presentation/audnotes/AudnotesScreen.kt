@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteList
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
@@ -27,10 +26,11 @@ import com.example.audionotes.audionotes.presentation.audnotes.components.Audnot
 import com.example.audionotes.audionotes.presentation.audnotes.components.FiltersRow
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.core.utils.ObserveAsEvents
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AudnotesRoot(
-    viewModel: AudnotesViewModel = viewModel()
+    viewModel: AudnotesViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 

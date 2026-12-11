@@ -23,7 +23,7 @@ import java.io.IOException
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
 
-class VoiceRecorder(
+class VoiceRecorderImpl(
     private val context: Context,
     private val applicationScope: CoroutineScope
 ): VoiceRecorder {
