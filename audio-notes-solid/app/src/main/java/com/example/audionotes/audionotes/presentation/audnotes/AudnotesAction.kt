@@ -19,5 +19,11 @@ sealed interface AudnotesAction {
 
     data class OnTrackSizeAvailable(val trackSizeInfo: TrackSizeInfo): AudnotesAction
     data class OnPlayClick(val echoId: Int): AudnotesAction
-    data object OnPauseClick : AudnotesAction
+    data object OnPauseAudioClick : AudnotesAction
+
+    data object OnCompleteRecording: AudnotesAction
+    data object OnResumeRecordingClick: AudnotesAction
+    data object OnPauseRecordingClick: AudnotesAction
+    data object OnCancelRecording: AudnotesAction
+
 }

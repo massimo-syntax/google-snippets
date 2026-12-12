@@ -23,8 +23,10 @@ import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteRecordFloatingActionButton
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesEmptyBackground
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesTopBar
+import com.example.audionotes.audionotes.presentation.audnotes.components.EchoRecordingSheet
 import com.example.audionotes.audionotes.presentation.audnotes.components.FiltersRow
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
+import com.example.audionotes.audionotes.presentation.audnotes.models.RecordingState
 import com.example.audionotes.core.utils.ObserveAsEvents
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -126,7 +128,7 @@ fun AudnotesScreen(
                             onAction(AudnotesAction.OnPlayClick(it))
                         },
                         onPauseClick = {
-                            onAction(AudnotesAction.OnPauseClick)
+                            onAction(AudnotesAction.OnPauseAudioClick)
                         },
                         onTrackSizeAvailable = { trackSizeInfo ->
                             onAction(AudnotesAction.OnTrackSizeAvailable(trackSizeInfo))
@@ -136,6 +138,18 @@ fun AudnotesScreen(
                 }
             }
         }
+
+        if(state.recordingState in listOf(RecordingState.NORMAL_CAPTURE, RecordingState.PAUSED)) {
+            EchoRecordingSheet(
+                formattedRecordDuration = state.formattedRecordDuration,
+                isRecording = state.recordingState == RecordingState.NORMAL_CAPTURE,
+                onDismiss = { onAction(AudnotesAction.OnCancelRecording) },
+                onPauseClick = { onAction(AudnotesAction.OnPauseRecordingClick) },
+                onResumeClick = { onAction(AudnotesAction.OnResumeRecordingClick) },
+                onCompleteRecording = { onAction(AudnotesAction.OnCompleteRecording) },
+            )
+        }
+
     }
 }
 

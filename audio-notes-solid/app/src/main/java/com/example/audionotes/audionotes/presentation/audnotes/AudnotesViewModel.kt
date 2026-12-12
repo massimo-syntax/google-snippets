@@ -110,11 +110,25 @@ class AudnotesViewModel(
                 toggleTopicFilter(action.topic)
             }
 
-            AudnotesAction.OnPauseClick -> {}
+            AudnotesAction.OnPauseAudioClick -> {}
             is AudnotesAction.OnPlayClick -> {}
             is AudnotesAction.OnTrackSizeAvailable -> {}
             AudnotesAction.OnAudioPermissionGranted -> {
                 Timber.d("Recoding started")
+            }
+
+            AudnotesAction.OnCancelRecording -> {
+
+            }
+
+            AudnotesAction.OnCompleteRecording -> {
+
+            }
+            AudnotesAction.OnPauseRecordingClick -> {
+
+            }
+            AudnotesAction.OnResumeRecordingClick -> {
+
             }
         }
     }
