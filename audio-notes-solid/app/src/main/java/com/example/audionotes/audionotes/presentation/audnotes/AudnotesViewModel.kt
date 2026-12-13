@@ -7,6 +7,7 @@ import com.example.audionotes.audionotes.domain.recording.VoiceRecorder
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudnoteFilterChip
 import com.example.audionotes.audionotes.presentation.audnotes.models.MoodChipContent
+import com.example.audionotes.audionotes.presentation.audnotes.models.RecordingState
 import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.dropdowns.Selectable
 import com.example.audionotes.core.utils.UiText
@@ -14,13 +15,17 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import kotlin.time.Duration.Companion.seconds
 
 class AudnotesViewModel(
     private val voiceRecorder: VoiceRecorder
@@ -50,8 +55,8 @@ class AudnotesViewModel(
             initialValue = AudnotesState()
         )
 
-    private fun requestAudioPermission() = viewModelScope.launch {
-        eventChannel.send(AudnotesEvent.RequestAudioPermission)
+    companion object {
+        private val MIN_RECORD_DURATION = 1.5.seconds
     }
 
     fun onAction(action: AudnotesAction) {
@@ -113,22 +118,100 @@ class AudnotesViewModel(
             AudnotesAction.OnPauseAudioClick -> {}
             is AudnotesAction.OnPlayClick -> {}
             is AudnotesAction.OnTrackSizeAvailable -> {}
-            AudnotesAction.OnAudioPermissionGranted -> {
-                Timber.d("Recoding started")
+
+            // start recording, when permission is granted
+            is AudnotesAction.OnAudioPermissionGranted -> {
+                startRecording(captureMethod = AudioCaptureMethod.STANDARD)
             }
 
-            AudnotesAction.OnCancelRecording -> {
 
-            }
+            AudnotesAction.OnPauseRecordingClick -> pauseRecording()
 
-            AudnotesAction.OnCompleteRecording -> {
+            AudnotesAction.OnCancelRecording -> cancelRecording()
 
-            }
-            AudnotesAction.OnPauseRecordingClick -> {
+            AudnotesAction.OnCompleteRecording -> stopRecording()
 
-            }
-            AudnotesAction.OnResumeRecordingClick -> {
+            AudnotesAction.OnResumeRecordingClick -> resumeRecording()
+        }
+    }
 
+    private fun requestAudioPermission() = viewModelScope.launch {
+        eventChannel.send(AudnotesEvent.RequestAudioPermission)
+    }
+
+    private fun startRecording(captureMethod: AudioCaptureMethod) {
+        // notify icon button
+        _state.update {
+            it.copy(
+                recordingState = when (captureMethod) {
+                    AudioCaptureMethod.STANDARD -> RecordingState.NORMAL_CAPTURE
+                    AudioCaptureMethod.QUICK -> RecordingState.QUICK_CAPTURE
+                }
+            )
+        }
+        voiceRecorder.start()
+
+        // update recording "time" to show as string
+        if (captureMethod == AudioCaptureMethod.STANDARD) {
+            voiceRecorder
+                .recordingDetails
+                // every x ms, as defined in startTrackingDuration()
+                .distinctUntilChangedBy { it.duration }
+                .map { it.duration }
+                .onEach { duration ->
+                    _state.update {
+                        it.copy(
+                            recordingElapsedDuration = duration
+                        )
+                    }
+                }
+                .launchIn(viewModelScope)
+        }
+    }
+
+    private fun pauseRecording() {
+        voiceRecorder.pause()
+        _state.update {
+            it.copy(
+                recordingState = RecordingState.PAUSED
+            )
+        }
+    }
+
+    private fun resumeRecording() {
+        voiceRecorder.resume()
+        _state.update {
+            it.copy(
+                recordingState = RecordingState.NORMAL_CAPTURE
+            )
+        }
+    }
+
+    private fun cancelRecording() {
+        _state.update {
+            it.copy(
+                recordingState = RecordingState.NOT_RECORDING,
+                currentCaptureMethod = null
+            )
+        }
+        // delete
+        voiceRecorder.cancel()
+    }
+
+    private fun stopRecording() {
+        voiceRecorder.stop()
+        _state.update {
+            it.copy(
+                recordingState = RecordingState.NOT_RECORDING
+            )
+        }
+        // filename
+        val recordingDetails = voiceRecorder.recordingDetails.value
+        viewModelScope.launch {
+            if(recordingDetails.duration < MIN_RECORD_DURATION) {
+                eventChannel.send(AudnotesEvent.RecordingTooShort)
+            } else {
+                eventChannel.send(AudnotesEvent.OnDoneRecording)
             }
         }
     }

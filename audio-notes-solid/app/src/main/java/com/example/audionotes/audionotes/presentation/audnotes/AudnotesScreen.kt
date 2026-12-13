@@ -1,6 +1,7 @@
 package com.example.audionotes.audionotes.presentation.audnotes
 
 import android.Manifest
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -15,8 +16,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteList
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
@@ -29,12 +32,15 @@ import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptu
 import com.example.audionotes.audionotes.presentation.audnotes.models.RecordingState
 import com.example.audionotes.core.utils.ObserveAsEvents
 import org.koin.compose.viewmodel.koinViewModel
+import timber.log.Timber
 
 @Composable
 fun AudnotesRoot(
     viewModel: AudnotesViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    val context = LocalContext.current
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -50,6 +56,16 @@ fun AudnotesRoot(
             // fab is pressed
             is AudnotesEvent.RequestAudioPermission -> {
                 permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }
+            is AudnotesEvent.RecordingTooShort -> {
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.audio_recording_was_too_short),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            is AudnotesEvent.OnDoneRecording -> {
+                Timber.d("Recording successful!")
             }
         }
     }

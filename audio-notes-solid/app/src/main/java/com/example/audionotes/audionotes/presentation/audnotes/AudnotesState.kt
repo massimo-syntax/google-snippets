@@ -33,8 +33,8 @@ data class AudnotesState(
 ){
     val daySections = audnotes
         .toList()
-        .map { (dateHeader, echos) ->
-            DaySection(dateHeader, echos)
+        .map { (dateHeader, audnote) ->
+            DaySection(dateHeader, audnote)
         }
 
     // returns recordingElapsedDuration as human readable string
