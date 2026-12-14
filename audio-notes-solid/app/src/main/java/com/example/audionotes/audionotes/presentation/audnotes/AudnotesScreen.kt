@@ -14,6 +14,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,6 +32,7 @@ import com.example.audionotes.audionotes.presentation.audnotes.components.Filter
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.audionotes.presentation.audnotes.models.RecordingState
 import com.example.audionotes.core.utils.ObserveAsEvents
+import com.example.audionotes.core.utils.foregroundObserverAsState
 import org.koin.compose.viewmodel.koinViewModel
 import timber.log.Timber
 
@@ -67,6 +69,14 @@ fun AudnotesRoot(
             is AudnotesEvent.OnDoneRecording -> {
                 Timber.d("Recording successful!")
             }
+        }
+    }
+
+    // when app goes in background stop recording
+    val isAppInForeground by foregroundObserverAsState()
+    LaunchedEffect(isAppInForeground, state.recordingState) {
+        if (state.recordingState == RecordingState.NORMAL_CAPTURE && !isAppInForeground) {
+            viewModel.onAction(AudnotesAction.OnPauseRecordingClick)
         }
     }
 
