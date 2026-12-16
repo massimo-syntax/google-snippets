@@ -24,7 +24,7 @@ import com.example.audionotes.audionotes.presentation.audnotes.models.rememberBu
 
 @Composable
 fun BubbleFloatingActionButton(
-    isRecording: Boolean,
+    showCancelBubble: Boolean,
     onClick: () -> Unit,
     icon: @Composable () -> Unit,
     modifier: Modifier = Modifier,
@@ -38,14 +38,14 @@ fun BubbleFloatingActionButton(
     Box(
         modifier = modifier
             .background(
-                brush = if (isRecording) {
+                brush = if (showCancelBubble) {
                     colors.outerCircle
                 } else SolidColor(Color.Transparent),
                 shape = CircleShape
             )
             .padding(10.dp)
             .background(
-                brush = if (isRecording) {
+                brush = if (showCancelBubble) {
                     colors.innerCircle
                 } else SolidColor(Color.Transparent),
                 shape = CircleShape

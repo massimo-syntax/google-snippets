@@ -46,7 +46,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun QuickRecordFloatingActionButton(
-    isQuickRecording: Boolean,
+    showCancelBubble: Boolean,
     onClick: () -> Unit,
     onLongPressStart: () -> Unit,
     onLongPressEnd: (isCancelled: Boolean) -> Unit,
@@ -118,7 +118,7 @@ fun QuickRecordFloatingActionButton(
                 )
             }
     ) {
-        if(isQuickRecording) {
+        if(showCancelBubble) {
             Box(
                 modifier = Modifier
                     .offset(x = cancelButtonOffset)
@@ -138,11 +138,11 @@ fun QuickRecordFloatingActionButton(
         BubbleFloatingActionButton(
             modifier = Modifier
                 .offset { fabPositionOffset },
-            isRecording = isQuickRecording,
+            showCancelBubble = showCancelBubble,
             onClick = onClick,
             icon = {
                 Icon(
-                    imageVector = if(isQuickRecording) {
+                    imageVector = if(showCancelBubble) {
                         Icons.Filled.Microphone
                     } else Icons.Filled.Add,
                     contentDescription = stringResource(R.string.add_new_entry),
@@ -169,10 +169,10 @@ fun QuickRecordFloatingActionButton(
     showBackground = true
 )
 @Composable
-private fun EchoQuickRecordFloatingActionButtonPreview() {
+private fun QuickRecordFloatingActionButtonPreview() {
     AudioNotesTheme {
         QuickRecordFloatingActionButton(
-            isQuickRecording = true,
+            showCancelBubble = true,
             onClick = {},
             onLongPressStart = {},
             onLongPressEnd = {},

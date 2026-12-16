@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import kotlin.time.Duration.Companion.seconds
 
 class AudnotesViewModel(
@@ -67,12 +66,20 @@ class AudnotesViewModel(
                     currentCaptureMethod = AudioCaptureMethod.STANDARD
                 ) }
             }
-            AudnotesAction.OnFabLongClick -> {
+
+            AudnotesAction.OnRequestPermissionQuickRecording -> {
                 requestAudioPermission()
                 _state.update { it.copy(
                     currentCaptureMethod = AudioCaptureMethod.QUICK
                 ) }
             }
+
+            AudnotesAction.OnStartRecordingLongClick -> {
+                _state.update { it.copy(
+                    currentCaptureMethod = AudioCaptureMethod.QUICK
+                ) }
+            }
+
             AudnotesAction.OnSettingsClick -> {}
 
             is AudnotesAction.OnRemoveFilters -> {

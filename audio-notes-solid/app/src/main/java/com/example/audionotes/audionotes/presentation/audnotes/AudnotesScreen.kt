@@ -1,6 +1,7 @@
 package com.example.audionotes.audionotes.presentation.audnotes
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,16 +20,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteList
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
-import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteRecordFloatingActionButton
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesEmptyBackground
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnotesTopBar
 import com.example.audionotes.audionotes.presentation.audnotes.components.EchoRecordingSheet
 import com.example.audionotes.audionotes.presentation.audnotes.components.FiltersRow
+import com.example.audionotes.audionotes.presentation.audnotes.components.QuickRecordFloatingActionButton
 import com.example.audionotes.audionotes.presentation.audnotes.models.AudioCaptureMethod
 import com.example.audionotes.audionotes.presentation.audnotes.models.RecordingState
 import com.example.audionotes.core.utils.ObserveAsEvents
@@ -91,12 +93,37 @@ fun AudnotesScreen(
     state: AudnotesState,
     onAction: (AudnotesAction) -> Unit,
 ) {
+    val context = LocalContext.current
     Scaffold(
         floatingActionButton = {
-            AudnoteRecordFloatingActionButton(
+            QuickRecordFloatingActionButton(
                 onClick = {
+                    // open bottom sheet
                     onAction(AudnotesAction.OnFabClick)
-                }
+                },
+                showCancelBubble = state.recordingState == RecordingState.QUICK_CAPTURE,
+                onLongPressStart = {
+                    // first check if premissin is already granted
+                    val hasPermission = ContextCompat.checkSelfPermission(
+                        context,
+                        Manifest.permission.RECORD_AUDIO
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if(hasPermission) {
+                        onAction(AudnotesAction.OnStartRecordingLongClick)
+                    } else {
+                        onAction(AudnotesAction.OnRequestPermissionQuickRecording)
+                    }
+
+                },
+                onLongPressEnd = { recordingCanceled ->
+                    // cancel if -> isWithinCancelThreshold
+                    if(recordingCanceled){
+                        onAction(AudnotesAction.OnCancelRecording)
+                    }else{
+                        // save
+                        onAction(AudnotesAction.OnCompleteRecording)
+                    }
+                },
             )
         },
         topBar = {

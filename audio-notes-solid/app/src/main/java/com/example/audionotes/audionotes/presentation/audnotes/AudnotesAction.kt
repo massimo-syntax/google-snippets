@@ -8,7 +8,7 @@ sealed interface AudnotesAction {
     data object OnMoodChipClick: AudnotesAction
     data object OnTopicChipClick: AudnotesAction
     data object OnFabClick: AudnotesAction
-    data object OnFabLongClick: AudnotesAction
+    data object OnRequestPermissionQuickRecording: AudnotesAction
     data object OnSettingsClick: AudnotesAction
     data class OnRemoveFilters(val filterType: AudnoteFilterChip): AudnotesAction
     data object OnDismissMoodDropDown: AudnotesAction
@@ -25,5 +25,5 @@ sealed interface AudnotesAction {
     data object OnResumeRecordingClick: AudnotesAction
     data object OnPauseRecordingClick: AudnotesAction
     data object OnCancelRecording: AudnotesAction
-
+    data object OnStartRecordingLongClick: AudnotesAction
 }
