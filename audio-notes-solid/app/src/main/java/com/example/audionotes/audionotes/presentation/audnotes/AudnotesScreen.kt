@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.audionotes.R
+import com.example.audionotes.audionotes.domain.recording.RecordingDetails
 import com.example.audionotes.audionotes.presentation.audnotes.components.AudnoteList
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.bgGradient
@@ -40,6 +41,7 @@ import timber.log.Timber
 
 @Composable
 fun AudnotesRoot(
+    onNavigateToCreateAudnote: (RecordingDetails) -> Unit,
     viewModel: AudnotesViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -70,6 +72,7 @@ fun AudnotesRoot(
             }
             is AudnotesEvent.OnDoneRecording -> {
                 Timber.d("Recording successful!")
+                onNavigateToCreateAudnote(event.details)
             }
         }
     }

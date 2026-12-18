@@ -218,7 +218,7 @@ class AudnotesViewModel(
             if(recordingDetails.duration < MIN_RECORD_DURATION) {
                 eventChannel.send(AudnotesEvent.RecordingTooShort)
             } else {
-                eventChannel.send(AudnotesEvent.OnDoneRecording)
+                eventChannel.send(AudnotesEvent.OnDoneRecording(recordingDetails))
             }
         }
     }
