@@ -11,6 +11,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.audionotes.audionotes.presentation.audnotes.AudnotesRoot
+import com.example.audionotes.audionotes.presentation.create_audionote.CreateAudioNoteRoot
 import com.example.audionotes.audionotes.presentation.util.toCreateAudnoteRoute
 
 @Composable
@@ -32,16 +33,7 @@ fun NavigationRoot(
                 )
             }
             entry<NavigationRoute.CreateAudnote> {
-                Surface(
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(text = "Create Audnote")
-                    }
-                }
+                CreateAudioNoteRoot()
             }
         }
     )

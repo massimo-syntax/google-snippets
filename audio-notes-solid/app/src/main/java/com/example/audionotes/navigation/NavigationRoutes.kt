@@ -15,4 +15,3 @@ sealed interface NavigationRoute : NavKey {
     ) : NavigationRoute
 }
 
-typealias NavigationRoutes = NavigationRoute

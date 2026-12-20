@@ -50,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.components.MoodPlayer
+import com.example.audionotes.audionotes.presentation.create_audionote.components.SelectMoodBottomSheet
 import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.buttons.PrimaryButton
 import com.example.audionotes.core.presentation.designsystem.buttons.SecondaryButton
@@ -57,21 +58,22 @@ import com.example.audionotes.core.presentation.designsystem.text_fields.Transpa
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 import com.example.audionotes.core.presentation.designsystem.theme.secondary70
 import com.example.audionotes.core.presentation.designsystem.theme.secondary95
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun CreateEchoRoot(
-    viewModel: CreateAudioNoteViewModel = viewModel()
+fun CreateAudioNoteRoot(
+    viewModel: CreateAudioNoteViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    CreateEchoScreen(
+    CreateAudioNoteScreen(
         state = state,
         onAction = viewModel::onAction
     )
 }
 
 @Composable
-fun CreateEchoScreen(
+fun CreateAudioNoteScreen(
     state: CreateAudioNoteState,
     onAction: (CreateEchoAction) -> Unit,
 ) {
@@ -255,6 +257,21 @@ fun CreateEchoScreen(
                 )
             }
         }
+
+        if(state.showMoodSelector) {
+            SelectMoodBottomSheet(
+                selectedMood = state.selectedMood,
+                onMoodClick = {
+                    onAction(CreateEchoAction.OnMoodClick(it))
+                },
+                onDismiss = {
+                    onAction(CreateEchoAction.OnDismissMoodSelector)
+                },
+                onConfirmClick = {
+                    onAction(CreateEchoAction.OnConfirmMood)
+                }
+            )
+        }
     }
 }
 
@@ -262,7 +279,7 @@ fun CreateEchoScreen(
 @Composable
 private fun Preview() {
     AudioNotesTheme {
-        CreateEchoScreen(
+        CreateAudioNoteScreen(
             state = CreateAudioNoteState(
                 mood = MoodsConfig.EXCITED,
                 canSaveEcho = true
