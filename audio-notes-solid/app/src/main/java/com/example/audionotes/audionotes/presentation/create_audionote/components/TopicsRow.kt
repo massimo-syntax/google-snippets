@@ -44,7 +44,7 @@ import com.example.audionotes.core.presentation.designsystem.text_fields.Transpa
 import com.example.audionotes.core.presentation.designsystem.theme.AudioNotesTheme
 
 @Composable
-fun EchoTopicsRow(
+fun TopicsRow(
     topics: List<String>,
     addTopicText: String,
     showCreateTopicOption: Boolean,
@@ -74,6 +74,8 @@ fun EchoTopicsRow(
             contentDescription = null,
             tint = MaterialTheme.colorScheme.outlineVariant,
             modifier = Modifier
+                // his min size if chips were never present
+                // in this case the hashtag icon is centered with textfield if no chips, or with chips height
                 .defaultMinSize(
                     minHeight = with(LocalDensity.current) {
                         chipHeight.toDp()
@@ -84,6 +86,7 @@ fun EchoTopicsRow(
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 4.dp)
+                 // shape height to content
                 .height(IntrinsicSize.Min),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -107,16 +110,19 @@ fun EchoTopicsRow(
                         .onSizeChanged { chipHeight = it.height }
                 )
             }
+
             TransparentHintTextField(
                 text = addTopicText,
                 onValueChange = onAddTopicTextChange,
                 modifier = Modifier
                     .align(Alignment.CenterVertically)
+                    // if chips where present take that height
                     .defaultMinSize(
                         minHeight = with(LocalDensity.current) {
                             chipHeight.toDp()
                         }
                     )
+                    // in this case is centered with the hashtag icon
                     .fillMaxHeight(),
                 maxLines = 1,
                 hintText = if(topics.isEmpty()) {
@@ -163,7 +169,7 @@ fun EchoTopicsRow(
 @Composable
 private fun EchoTopicsRowPreview() {
     AudioNotesTheme {
-        EchoTopicsRow(
+        TopicsRow(
             topics = listOf(),
             addTopicText = "",
             showCreateTopicOption = true,

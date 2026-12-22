@@ -47,10 +47,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.components.MoodPlayer
 import com.example.audionotes.audionotes.presentation.create_audionote.components.SelectMoodBottomSheet
+import com.example.audionotes.audionotes.presentation.create_audionote.components.TopicsRow
 import com.example.audionotes.audionotes.presentation.model.MoodsConfig
 import com.example.audionotes.core.presentation.designsystem.buttons.PrimaryButton
 import com.example.audionotes.core.presentation.designsystem.buttons.SecondaryButton
@@ -114,12 +114,14 @@ fun CreateAudioNoteScreen(
                 .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            // mood icon (select mood) + title text field
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                // add mood - icon or selected mood
                 if(state.mood == null) {
                     FilledIconButton(
                         onClick = {
@@ -147,7 +149,7 @@ fun CreateAudioNoteScreen(
                         contentScale = ContentScale.FillHeight
                     )
                 }
-
+                // title text field
                 TransparentHintTextField(
                     text = state.titleText,
                     onValueChange = {
@@ -171,6 +173,7 @@ fun CreateAudioNoteScreen(
                 )
             }
 
+
             MoodPlayer(
                 moodsConfig = state.mood,
                 playbackState = state.playbackState,
@@ -189,7 +192,26 @@ fun CreateAudioNoteScreen(
                 }
             )
 
-            // TODO: Insert TopicsFlowRow
+            // flow row with existing topics to select
+            TopicsRow(
+                topics = state.topics,
+                addTopicText = state.addTopicText,
+                showCreateTopicOption = state.showCreateTopicOption,
+                showTopicSuggestions = state.showTopicSuggestions,
+                searchResults = state.searchResults,
+                onTopicClick = {
+                    onAction(CreateEchoAction.OnTopicClick(it))
+                },
+                onDismissTopicSuggestions = {
+                    onAction(CreateEchoAction.OnDismissTopicSuggestions)
+                },
+                onRemoveTopicClick = {
+                    onAction(CreateEchoAction.OnRemoveTopicClick(it))
+                },
+                onAddTopicTextChange = {
+                    onAction(CreateEchoAction.OnAddTopicTextChange(it))
+                }
+            )
 
             Row(
                 modifier = Modifier
@@ -258,6 +280,7 @@ fun CreateAudioNoteScreen(
             }
         }
 
+        // bottom sheet
         if(state.showMoodSelector) {
             SelectMoodBottomSheet(
                 selectedMood = state.selectedMood,

@@ -2,11 +2,13 @@ package com.example.audionotes.audionotes.presentation.create_audionote
 
 import com.example.audionotes.audionotes.presentation.audnotes.models.PlaybackState
 import com.example.audionotes.audionotes.presentation.model.MoodsConfig
+import com.example.audionotes.core.presentation.designsystem.dropdowns.Selectable
 import kotlin.time.Duration
 
 data class CreateAudioNoteState(
     val titleText: String = "",
     val addTopicText: String = "",
+    val topics: List<String> = emptyList(),
     val noteText: String = "",
     val showMoodSelector: Boolean = true,
     // default selected mood in the bottom sheet
@@ -14,7 +16,7 @@ data class CreateAudioNoteState(
     val showTopicSuggestions: Boolean = false,
     // the given mood, initially unselected
     val mood: MoodsConfig? = null,
-    val searchResults: List<String> = emptyList(),
+    val searchResults: List<Selectable<String>> = emptyList(),
     // the topic at the bottom of teh dropdown, while typing, not yet already present (in db)
     val showCreateTopicOption: Boolean = false,
     val canSaveEcho: Boolean = false,
