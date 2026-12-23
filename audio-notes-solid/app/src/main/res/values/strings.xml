@@ -53,4 +53,6 @@
     <string name="finish_recording">Finish Recording</string>
     <string name="resume_recording">Resume Recording\n</string>
     <string name="remove_topic">Remove topic</string>
+    <string name="discard_recording">discard recording</string>
+    <string name="this_cannot_be_undone">this cannot be undone</string>
 </resources>

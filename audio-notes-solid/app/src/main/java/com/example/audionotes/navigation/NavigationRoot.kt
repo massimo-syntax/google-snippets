@@ -33,7 +33,9 @@ fun NavigationRoot(
                 )
             }
             entry<NavigationRoute.CreateAudnote> {
-                CreateAudioNoteRoot()
+                CreateAudioNoteRoot(
+                    onNavigateBack = { backStack.removeLastOrNull() }
+                )
             }
         }
     )
