@@ -8,7 +8,7 @@ import kotlin.time.Duration
 data class CreateAudioNoteState(
     val titleText: String = "",
     val addTopicText: String = "",
-    val topics: List<String> = emptyList(),
+    val topics: List<String> = listOf("scrotissimo"),//emptyList(),
     val noteText: String = "",
     val showMoodSelector: Boolean = true,
     // default selected mood in the bottom sheet

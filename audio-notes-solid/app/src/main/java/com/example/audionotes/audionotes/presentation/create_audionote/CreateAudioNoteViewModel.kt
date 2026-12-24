@@ -24,6 +24,7 @@ class CreateAudioNoteViewModel : ViewModel() {
     val state = _state
         .onStart {
             if (!hasLoadedInitialData) {
+                // show suggestion while typing
                 observeAddTopicText()
                 hasLoadedInitialData = true
             }
@@ -46,7 +47,7 @@ class CreateAudioNoteViewModel : ViewModel() {
             CreateEchoAction.OnPlayAudioClick -> TODO()
             is CreateEchoAction.OnRemoveTopicClick -> onRemoveTopicClick(action.topic)
             CreateEchoAction.OnSaveClick -> TODO()
-            is CreateEchoAction.OnTitleTextChange -> TODO()
+            is CreateEchoAction.OnTitleTextChange -> onTitleTextChange(action.text)
             is CreateEchoAction.OnTopicClick -> onTopicClick(action.topic)
             is CreateEchoAction.OnTrackSizeAvailable -> TODO()
             CreateEchoAction.OnSelectMoodClick -> onSelectMoodClick()
@@ -56,6 +57,12 @@ class CreateAudioNoteViewModel : ViewModel() {
             CreateEchoAction.OnNavigateBackClick,
             CreateEchoAction.OnGoBack -> onShowConfirmLeaveDialog()
         }
+    }
+
+    private fun onTitleTextChange(title: String) {
+        _state.update{it.copy(
+            titleText = title
+        )}
     }
 
     // leaving dialog
@@ -80,6 +87,7 @@ class CreateAudioNoteViewModel : ViewModel() {
             .onEach { query ->
                 _state.update { it.copy(
                     showTopicSuggestions = query.isNotBlank() && query.trim() !in it.topics,
+                    showCreateTopicOption = query.isNotBlank() && query.trim() !in it.topics,
                     searchResults = listOf(
                         "hello",
                         "helloworld",

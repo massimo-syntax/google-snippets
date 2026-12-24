@@ -31,6 +31,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import com.example.audionotes.R
 import com.example.audionotes.audionotes.presentation.model.MoodsConfig
+import com.example.audionotes.core.presentation.designsystem.buttons.PrimaryButton
 import com.example.audionotes.core.presentation.designsystem.buttons.SecondaryButton
 
 @Composable
@@ -97,10 +98,6 @@ fun SelectMoodBottomSheet(
     }
 }
 
-@Composable
-fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier, leadingIcon: @Composable () -> Unit) {
-    TODO("Not yet implemented")
-}
 
 @Composable
 fun MoodItem(
