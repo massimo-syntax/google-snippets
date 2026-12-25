@@ -58,6 +58,8 @@ class AudnotesViewModel(
         private val MIN_RECORD_DURATION = 1.5.seconds
     }
 
+    private var recordingJob: kotlinx.coroutines.Job? = null
+
     fun onAction(action: AudnotesAction) {
         when (action) {
             AudnotesAction.OnFabClick -> {
@@ -75,9 +77,7 @@ class AudnotesViewModel(
             }
 
             AudnotesAction.OnStartRecordingLongClick -> {
-                _state.update { it.copy(
-                    currentCaptureMethod = AudioCaptureMethod.QUICK
-                ) }
+                startRecording(captureMethod = AudioCaptureMethod.QUICK)
             }
 
             AudnotesAction.OnSettingsClick -> {}
@@ -147,9 +147,11 @@ class AudnotesViewModel(
     }
 
     private fun startRecording(captureMethod: AudioCaptureMethod) {
+        recordingJob?.cancel()
         // notify icon button
         _state.update {
             it.copy(
+                recordingElapsedDuration = kotlin.time.Duration.ZERO,
                 recordingState = when (captureMethod) {
                     AudioCaptureMethod.STANDARD -> RecordingState.NORMAL_CAPTURE
                     AudioCaptureMethod.QUICK -> RecordingState.QUICK_CAPTURE
@@ -160,7 +162,7 @@ class AudnotesViewModel(
 
         // update recording "time" to show as string
         if (captureMethod == AudioCaptureMethod.STANDARD) {
-            voiceRecorder
+            recordingJob = voiceRecorder
                 .recordingDetails
                 // every x ms, as defined in startTrackingDuration()
                 .distinctUntilChangedBy { it.duration }
@@ -195,10 +197,12 @@ class AudnotesViewModel(
     }
 
     private fun cancelRecording() {
+        recordingJob?.cancel()
         _state.update {
             it.copy(
                 recordingState = RecordingState.NOT_RECORDING,
-                currentCaptureMethod = null
+                currentCaptureMethod = null,
+                recordingElapsedDuration = kotlin.time.Duration.ZERO
             )
         }
         // delete
@@ -206,10 +210,12 @@ class AudnotesViewModel(
     }
 
     private fun stopRecording() {
+        recordingJob?.cancel()
         voiceRecorder.stop()
         _state.update {
             it.copy(
-                recordingState = RecordingState.NOT_RECORDING
+                recordingState = RecordingState.NOT_RECORDING,
+                recordingElapsedDuration = kotlin.time.Duration.ZERO
             )
         }
         // filename

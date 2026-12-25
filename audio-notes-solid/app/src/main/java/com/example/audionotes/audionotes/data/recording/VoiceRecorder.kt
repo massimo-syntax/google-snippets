@@ -135,10 +135,11 @@ class VoiceRecorderImpl(
 
     private fun resetSession() {
         _recordingDetails.update { RecordingDetails() }
-        applicationScope.launch(singleThreadDispatcher) {
-            amplitudes.clear()
-            cleanup()
-        }
+        amplitudes.clear()
+        // Must clean up synchronously before starting a new recording.
+        // Asynchronous cleanup on a background dispatcher causes a race condition that cancels the newly started recording job.
+        // in start() function is called reset before a new recording, to not defer cleanup to the new one has to be sync.
+        cleanup()
     }
 
     private fun cleanup() {
